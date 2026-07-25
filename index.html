@@ -10,7 +10,7 @@
     <header>
         <h1>Hive</h1>
         <nav>
-            <button data-view="Dashboard">Dashboard</button>
+            <button class="active" data-view="Dashboard">Dashboard</button>
             <button data-view="Tasks">Tasks</button>
             <button data-view="Calendar">Calendar</button>
             <button data-view="Notes">Notes</button>
@@ -19,11 +19,74 @@
     </header>
 
     <main>
-        <section id="view-Dashboard"><h2>Dashboard</h2></section>
-        <section class="hidden" id="view-Tasks"><h2>Tasks</h2></section>
-        <section class="hidden" id="view-Calendar"><h2>Calendar</h2></section>
-        <section class="hidden" id="view-Notes"><h2>Notes</h2></section>
-        <section class="hidden" id="view-Subjects"><h2>Subjects</h2></section>
+        <section id="view-Dashboard">
+            <h2 id="dashboard-date"></h2>
+
+            <form id="quick-add-form" class="form-row">
+                <input type="text" id="quick-add-title-input" placeholder="Quick add a task due today..." required>
+                <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+
+            <div class="dashboard-columns">
+                <div class="dashboard-column">
+                    <h3>Due Today</h3>
+                    <div id="dashboard-today-list"></div>
+                </div>
+                <div class="dashboard-column">
+                    <h3>Overdue</h3>
+                    <div id="dashboard-overdue-list"></div>
+                </div>
+            </div>
+        </section>
+        <section class="hidden" id="view-Tasks">
+
+            <button id="toggle-task-form-btn" class="btn btn-secondary">+ Add Task</button>
+
+            <form id="task-form" class="form-row hidden">
+                <input type="text" id="task-title-input" placeholder="Task title" required>
+                <select id="task-subject-input" class="subject-select" data-empty-label="No subject"></select>
+                <input type="date" id="task-due-input">
+                <select id="task-priority-input">
+                    <option value="low">Low</option>
+                    <option value="med" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+
+            <div class="filter-bar">
+                <button class="task-filter-btn active" data-filter="all">All</button>
+                <button class="task-filter-btn" data-filter="today">Today</button>
+                <button class="task-filter-btn" data-filter="upcoming">Upcoming</button>
+                <button class="task-filter-btn" data-filter="overdue">Overdue</button>
+                <button class="task-filter-btn" data-filter="done">Done</button>
+            </div>
+
+            <div id="tasks-list" class="card-list"></div>
+        </section>
+        <section class="hidden" id="view-Calendar">
+            <div class="calendar-nav">
+                <button id="calendar-prev-btn" class="btn-icon">&laquo; Prev</button>
+                <span id="calendar-label"></span>
+                <button id="calendar-next-btn" class="btn-icon">Next &raquo;</button>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+            <div id="calendar-day-detail"></div>
+        </section>
+        <section class="hidden" id="view-Notes"></section>
+
+        <section class="hidden" id="view-Subjects">
+
+            <button id="toggle-subject-form-btn" class="btn btn-secondary">+ Add Subject</button>
+
+            <form id="subject-form" class="form-row hidden">
+                <input type="text" id="subject-name-input" placeholder="Subject name" required>
+                <input type="color" id="subject-color-input" value="#4f8ef7">
+                <button type="submit" class="btn btn-primary">Add Subject</button>
+            </form>
+            <div id="subjects-list" class="card-list"></div>
+        </section>
+
     </main>
 
 <script src="Back-end/app.js"> </script>
