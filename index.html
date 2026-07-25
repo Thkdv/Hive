@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Front-end/style.css">
+    <title>Hive</title>
+</head>
+<body>
+    <header>
+        <h1>Hive</h1>
+        <nav>
+            <button data-view="Dashboard">Dashboard</button>
+            <button data-view="Tasks">Tasks</button>
+            <button data-view="Calendar">Calendar</button>
+            <button data-view="Notes">Notes</button>
+            <button data-view="Subjects">Subjects</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="view-Dashboard"><h2>Dashboard</h2></section>
+        <section class="hidden" id="view-Tasks"><h2>Tasks</h2></section>
+        <section class="hidden" id="view-Calendar"><h2>Calendar</h2></section>
+        <section class="hidden" id="view-Notes"><h2>Notes</h2></section>
+        <section class="hidden" id="view-Subjects"><h2>Subjects</h2></section>
+    </main>
+
+<script src="Back-end/app.js"> </script>
+</body>
+</html>

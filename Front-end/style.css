@@ -1,0 +1,46 @@
+body {
+    background-color: #262624;
+}
+
+header {
+    background-color: #262624;
+    border: 1px solid rgba(242, 235, 235, 0.234);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+header h1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 1.5rem;
+    margin-left: 10px;
+    color: #ffffffd0;
+    cursor: default;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+nav button {
+    border: none;
+    background-color: #262624;
+    color: #ffffffd0;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    margin-left: 10px;
+}
+
+nav button:hover {
+    background-color: rgba(251, 251, 251, 0.199);
+    border-radius: 6px;
+}
+
+.hidden {
+    display: none;
+}
