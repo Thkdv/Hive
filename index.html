@@ -13,14 +13,40 @@
             <button class="active" data-view="Dashboard">Dashboard</button>
             <button data-view="Tasks">Tasks</button>
             <button data-view="Calendar">Calendar</button>
+            <button data-view="Schedule">Schedule</button>
             <button data-view="Notes">Notes</button>
             <button data-view="Subjects">Subjects</button>
         </nav>
     </header>
 
     <main>
+        <!-- ========== DASHBOARD ========== -->
         <section id="view-Dashboard">
             <h2 id="dashboard-date"></h2>
+
+            <div class="stats-row">
+                <div class="stat-card streak-card">
+                    <div class="stat-value" id="stat-streak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-done">0</div>
+                    <div class="stat-label">Tasks Done</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-week">0</div>
+                    <div class="stat-label">This Week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-rate">0%</div>
+                    <div class="stat-label">Completion</div>
+                </div>
+            </div>
+
+            <div class="week-activity" id="week-activity">
+                <span class="week-activity-label">This week</span>
+                <div class="week-dots" id="week-dots"></div>
+            </div>
 
             <form id="quick-add-form" class="form-row">
                 <input type="text" id="quick-add-title-input" placeholder="Quick add a task due today..." required>
@@ -37,9 +63,21 @@
                     <div id="dashboard-overdue-list"></div>
                 </div>
             </div>
-        </section>
-        <section class="hidden" id="view-Tasks">
 
+            <div class="dashboard-columns" style="margin-top:20px">
+                <div class="dashboard-column">
+                    <h3>Today's Classes</h3>
+                    <div id="dashboard-classes-list"></div>
+                </div>
+                <div class="dashboard-column">
+                    <h3>Upcoming Events</h3>
+                    <div id="dashboard-upcoming-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TASKS ========== -->
+        <section class="hidden" id="view-Tasks">
             <button id="toggle-task-form-btn" class="btn btn-secondary">+ Add Task</button>
 
             <form id="task-form" class="form-row hidden">
@@ -64,31 +102,170 @@
 
             <div id="tasks-list" class="card-list"></div>
         </section>
+
+        <!-- ========== CALENDAR ========== -->
         <section class="hidden" id="view-Calendar">
-            <div class="calendar-nav">
-                <button id="calendar-prev-btn" class="btn-icon">&laquo; Prev</button>
-                <span id="calendar-label"></span>
-                <button id="calendar-next-btn" class="btn-icon">Next &raquo;</button>
+            <div class="calendar-top-bar">
+                <div class="calendar-nav">
+                    <button id="calendar-prev-btn" class="btn-icon">&laquo;</button>
+                    <span id="calendar-label"></span>
+                    <button id="calendar-next-btn" class="btn-icon">&raquo;</button>
+                </div>
+                <button id="toggle-event-form-btn" class="btn btn-secondary" style="margin:0">+ Add Event</button>
             </div>
+
+            <form id="event-form" class="form-row hidden">
+                <input type="text" id="event-title-input" placeholder="Event title" required>
+                <select id="event-subject-input" class="subject-select" data-empty-label="No subject"></select>
+                <input type="date" id="event-date-input" required>
+                <input type="time" id="event-time-input">
+                <button type="submit" class="btn btn-primary">Add Event</button>
+            </form>
+
             <div id="calendar-grid" class="calendar-grid"></div>
             <div id="calendar-day-detail"></div>
         </section>
-        <section class="hidden" id="view-Notes"></section>
 
-        <section class="hidden" id="view-Subjects">
+        <!-- ========== SCHEDULE ========== -->
+        <section class="hidden" id="view-Schedule">
+            <button id="toggle-schedule-form-btn" class="btn btn-secondary">+ Add Class</button>
 
-            <button id="toggle-subject-form-btn" class="btn btn-secondary">+ Add Subject</button>
-
-            <form id="subject-form" class="form-row hidden">
-                <input type="text" id="subject-name-input" placeholder="Subject name" required>
-                <input type="color" id="subject-color-input" value="#4f8ef7">
-                <button type="submit" class="btn btn-primary">Add Subject</button>
+            <form id="schedule-form" class="form-row hidden">
+                <select id="schedule-subject-input" class="subject-select" data-empty-label="Select subject" required></select>
+                <select id="schedule-day-input" required>
+                    <option value="">Day</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                </select>
+                <input type="time" id="schedule-start-input" required>
+                <input type="time" id="schedule-end-input" required>
+                <input type="text" id="schedule-room-input" placeholder="Room (optional)">
+                <button type="submit" class="btn btn-primary">Add</button>
             </form>
-            <div id="subjects-list" class="card-list"></div>
+
+            <div class="timetable-scroll">
+                <div class="timetable" id="timetable"></div>
+            </div>
+
+            <h3 class="section-heading">All Classes</h3>
+            <div id="schedule-list" class="card-list"></div>
         </section>
 
+        <!-- ========== NOTES ========== -->
+        <section class="hidden" id="view-Notes">
+            <div class="notes-layout">
+                <div class="notes-sidebar">
+                    <button id="new-note-btn" class="btn btn-secondary" style="width:100%;margin-bottom:12px">+ New Note</button>
+                    <select id="notes-subject-filter" class="subject-select notes-filter-select" data-empty-label="All subjects"></select>
+                    <div id="notes-list" class="card-list"></div>
+                </div>
+                <div class="notes-editor">
+                    <div class="notes-placeholder" id="notes-placeholder">
+                        <p>Select a note or create a new one.</p>
+                        <p class="text-muted">Tip: just write naturally — quizzes are auto-generated from your notes.</p>
+                    </div>
+                    <div class="note-edit-area hidden" id="note-edit-area">
+                        <div class="note-toolbar">
+                            <input type="text" id="note-title-input" placeholder="Note title..." class="note-title-field">
+                            <select id="note-subject-select" class="subject-select" data-empty-label="No subject"></select>
+                        </div>
+                        <textarea id="note-content-input" placeholder="Write your notes here — quizzes and flashcards are auto-generated from your text.
+
+Just write naturally:
+The mitochondria is the powerhouse of the cell.
+Photosynthesis converts light energy into chemical energy.
+
+Or use bullet points, numbered lists, or Term :: Definition format."></textarea>
+                        <div class="note-actions">
+                            <button id="save-note-btn" class="btn btn-primary">Save</button>
+                            <button id="delete-note-btn" class="btn btn-danger">Delete</button>
+                            <div style="flex:1"></div>
+                            <button id="quiz-note-btn" class="btn btn-accent-outline">Quiz Me</button>
+                            <button id="review-note-btn" class="btn btn-accent-outline">Flashcards</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SUBJECTS ========== -->
+        <section class="hidden" id="view-Subjects">
+            <div class="subjects-header">
+                <h2 class="subjects-title">My Subjects</h2>
+                <button id="add-subject-btn" class="btn btn-primary">+ Add Subject</button>
+            </div>
+
+            <div id="subjects-grid" class="subjects-grid"></div>
+
+            <div id="subjects-empty" class="subjects-empty hidden">
+                <div class="subjects-empty-icon">&#x1F4DA;</div>
+                <p>No subjects yet</p>
+                <p class="text-muted">Add your subjects manually or import from your registrar PDF.</p>
+            </div>
+
+            <div class="pdf-upload-area">
+                <p class="pdf-upload-label">Upload your Certificate of Registration (PDF) to auto-import subjects</p>
+                <input type="file" id="pdf-upload-input" accept=".pdf" hidden>
+                <button id="pdf-upload-btn" class="btn btn-secondary" style="margin:0">Upload COR PDF</button>
+                <div id="pdf-status" class="pdf-status hidden"></div>
+                <div id="pdf-preview" class="hidden"></div>
+            </div>
+
+            <!-- Subject Add/Edit Modal -->
+            <div class="modal-overlay hidden" id="subject-modal">
+                <div class="modal" style="max-width:440px">
+                    <div class="modal-header">
+                        <h3 id="subject-modal-title">Add Subject</h3>
+                        <button class="modal-close" id="subject-modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="subject-form">
+                            <label class="form-label">Subject Name</label>
+                            <input type="text" id="subject-name-input" class="form-input" placeholder="e.g. Mathematics, Physics..." required>
+                            <label class="form-label" style="margin-top:16px">Color</label>
+                            <div class="color-swatches" id="color-swatches"></div>
+                            <div class="subject-color-preview" id="subject-color-preview">
+                                <span class="subject-color-preview-dot" id="preview-dot"></span>
+                                <span id="preview-name">Subject Name</span>
+                            </div>
+                            <div class="subject-modal-actions">
+                                <button type="button" class="btn btn-secondary" id="subject-cancel-btn" style="margin:0">Cancel</button>
+                                <button type="submit" class="btn btn-primary" id="subject-save-btn">Add Subject</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-<script src="Back-end/app.js"> </script>
+    <!-- ========== QUIZ MODAL ========== -->
+    <div class="modal-overlay hidden" id="quiz-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="quiz-modal-title">Quiz</h3>
+                <button class="modal-close" id="quiz-close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="quiz-body"></div>
+        </div>
+    </div>
+
+    <!-- ========== FLASHCARD REVIEW MODAL ========== -->
+    <div class="modal-overlay hidden" id="review-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="review-modal-title">Flashcard Review</h3>
+                <button class="modal-close" id="review-close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="review-body"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="Back-end/app.js"></script>
 </body>
 </html>
